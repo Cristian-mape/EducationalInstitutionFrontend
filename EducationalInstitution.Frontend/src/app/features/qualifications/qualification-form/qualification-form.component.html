@@ -1,0 +1,129 @@
+<div class="qualification-form-container">
+
+  <div class="form-header">
+    <div class="header-content">
+      <h1>
+        <i class="bi bi-clipboard-plus" *ngIf="!isEditMode"></i>
+        <i class="bi bi-clipboard-check" *ngIf="isEditMode"></i>
+        {{ isEditMode ? 'Editar Calificación' : 'Nueva Calificación' }}
+      </h1>
+      <button class="btn btn-outline-secondary" (click)="onCancel()">
+        <i class="bi bi-arrow-left"></i> Volver
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading-spinner message="Cargando datos de la calificación..."></app-loading-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="form-container">
+
+    <div *ngIf="error" class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle"></i> {{ error }}
+    </div>
+
+    <form [formGroup]="qualificationForm" (ngSubmit)="onSubmit()" class="qualification-form">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="studentId" class="form-label required">
+            <i class="bi bi-person"></i> Estudiante
+          </label>
+          <select id="studentId" class="form-control"
+                  [class.is-invalid]="getFieldError('studentId')"
+                  formControlName="studentId">
+            <option value="">Seleccionar estudiante...</option>
+            <option *ngFor="let student of students" [value]="student.id">
+              {{ getStudentName(student) }}
+            </option>
+          </select>
+          <div class="invalid-feedback" *ngIf="getFieldError('studentId')">
+            {{ getFieldError('studentId') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="courseId" class="form-label required">
+            <i class="bi bi-book"></i> Curso
+          </label>
+          <select id="courseId" class="form-control"
+                  [class.is-invalid]="getFieldError('courseId')"
+                  formControlName="courseId">
+            <option value="">Seleccionar curso...</option>
+            <option *ngFor="let course of courses" [value]="course.id">
+              {{ getCourseName(course) }}
+            </option>
+          </select>
+          <div class="invalid-feedback" *ngIf="getFieldError('courseId')">
+            {{ getFieldError('courseId') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="grade" class="form-label required">
+            <i class="bi bi-award"></i> Calificación (0.0 - 5.0)
+          </label>
+          <input type="number" id="grade" class="form-control"
+                 [class.is-invalid]="getFieldError('grade')"
+                 formControlName="grade"
+                 placeholder="4.5"
+                 min="0" max="5" step="0.1"
+                 (input)="onGradeChange()">
+          <div class="invalid-feedback" *ngIf="getFieldError('grade')">
+            {{ getFieldError('grade') }}
+          </div>
+          <small class="form-text" *ngIf="f['grade'].value">
+            Estado: <strong>{{ getGradeStatus(f['grade'].value) }}</strong>
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="qualificationDate" class="form-label required">
+            <i class="bi bi-calendar-event"></i> Fecha de Calificación
+          </label>
+          <input type="date" id="qualificationDate" class="form-control"
+                 [class.is-invalid]="getFieldError('qualificationDate')"
+                 formControlName="qualificationDate"
+                 [max]="getTodayDate()">
+          <div class="invalid-feedback" *ngIf="getFieldError('qualificationDate')">
+            {{ getFieldError('qualificationDate') }}
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="comments" class="form-label">
+            <i class="bi bi-chat-left-text"></i> Comentarios
+          </label>
+          <textarea id="comments" class="form-control" rows="4"
+                    [class.is-invalid]="getFieldError('comments')"
+                    formControlName="comments"
+                    placeholder="Comentarios adicionales sobre el desempeño del estudiante..."></textarea>
+          <div class="invalid-feedback" *ngIf="getFieldError('comments')">
+            {{ getFieldError('comments') }}
+          </div>
+          <small class="form-text">
+            {{ f['comments'].value?.length || 0 }}/500 caracteres
+          </small>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="saving">
+          <i class="bi bi-x-lg"></i> Cancelar
+        </button>
+
+        <button type="submit" class="btn btn-primary" [disabled]="qualificationForm.invalid || saving">
+          <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!saving && !isEditMode" class="bi bi-plus-lg"></i>
+          <i *ngIf="!saving && isEditMode" class="bi bi-check-lg"></i>
+          {{ saving ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }} Calificación
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

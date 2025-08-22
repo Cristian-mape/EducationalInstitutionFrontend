@@ -1,0 +1,100 @@
+<div class="course-form-container">
+
+  <div class="form-header">
+    <div class="header-content">
+      <h1>
+        <i class="bi bi-book-fill" *ngIf="!isEditMode"></i>
+        <i class="bi bi-pencil-square" *ngIf="isEditMode"></i>
+        {{ isEditMode ? 'Editar Curso' : 'Nuevo Curso' }}
+      </h1>
+      <button class="btn btn-outline-secondary" (click)="onCancel()">
+        <i class="bi bi-arrow-left"></i> Volver
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading-spinner message="Cargando datos del curso..."></app-loading-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="form-container">
+
+    <div *ngIf="error" class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle"></i> {{ error }}
+    </div>
+
+    <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="course-form">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="courseCode" class="form-label required">
+            <i class="bi bi-bookmark"></i> Código del Curso
+          </label>
+          <div class="input-group">
+            <input type="text" id="courseCode" class="form-control"
+                   formControlName="courseCode" placeholder="MAT101">
+            <button type="button" class="btn btn-outline-secondary"
+                    (click)="generateCourseCode()"
+                    [disabled]="!f['name'].value">
+              <i class="bi bi-magic"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name" class="form-label required">
+            <i class="bi bi-book"></i> Nombre del Curso
+          </label>
+          <input type="text" id="name" class="form-control"
+                 formControlName="name" placeholder="Cálculo I">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description" class="form-label required">
+            <i class="bi bi-file-text"></i> Descripción
+          </label>
+          <textarea id="description" class="form-control" rows="4"
+                    formControlName="description"
+                    placeholder="Descripción detallada del curso..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="credits" class="form-label required">
+            <i class="bi bi-award"></i> Créditos
+          </label>
+          <input type="number" id="credits" class="form-control"
+                 formControlName="credits" placeholder="3" min="1" max="10">
+        </div>
+
+        <div class="form-group">
+          <label for="professorId" class="form-label required">
+            <i class="bi bi-person-badge"></i> Profesor Asignado
+          </label>
+          <select id="professorId" class="form-control" formControlName="professorId">
+            <option value="">Seleccionar profesor...</option>
+            <option *ngFor="let professor of professors" [value]="professor.id">
+              {{ getProfessorName(professor) }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="saving">
+          <i class="bi bi-x-lg"></i> Cancelar
+        </button>
+
+        <button type="submit" class="btn btn-primary" [disabled]="courseForm.invalid || saving">
+          <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!saving && !isEditMode" class="bi bi-plus-lg"></i>
+          <i *ngIf="!saving && isEditMode" class="bi bi-check-lg"></i>
+          {{ saving ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }} Curso
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

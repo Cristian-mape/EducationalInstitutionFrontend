@@ -1,0 +1,131 @@
+<div class="qualification-list-container">
+
+  <div class="page-header">
+    <div class="header-content">
+      <h1><i class="bi bi-clipboard-data-fill"></i> Gestión de Calificaciones</h1>
+      <button *ngIf="canManage()"
+              class="btn btn-primary"
+              (click)="onAddQualification()">
+        <i class="bi bi-plus-lg"></i>
+        Nueva Calificación
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-section">
+    <div class="search-container">
+      <div class="search-input-group">
+        <i class="bi bi-search"></i>
+        <input type="text"
+               class="form-control"
+               placeholder="Buscar por estudiante, curso o comentarios..."
+               [(ngModel)]="searchTerm"
+               (input)="onSearch()">
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading-spinner message="Cargando calificaciones..."></app-loading-spinner>
+  </div>
+
+  <div *ngIf="error && !loading" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle"></i>
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && filteredQualifications.length === 0 && qualifications.length === 0" class="empty-state">
+    <i class="bi bi-clipboard-data"></i>
+    <h3>No hay calificaciones registradas</h3>
+    <p>Comienza agregando la primera calificación al sistema</p>
+    <button *ngIf="canManage()"
+            class="btn btn-primary"
+            (click)="onAddQualification()">
+      <i class="bi bi-plus-lg"></i>
+      Agregar Primera Calificación
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredQualifications.length === 0 && qualifications.length > 0" class="no-results-state">
+    <i class="bi bi-search"></i>
+    <h3>No se encontraron resultados</h3>
+    <p>Intenta con diferentes términos de búsqueda</p>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredQualifications.length > 0" class="table-container">
+
+    <div class="results-info">
+      <span>Mostrando {{ filteredQualifications.length }} calificaciones</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Estudiante</th>
+            <th>Curso</th>
+            <th (click)="onSort('grade')" class="sortable">
+              Calificación <i [class]="getSortIcon('grade')"></i>
+            </th>
+            <th>Estado</th>
+            <th>Comentarios</th>
+            <th (click)="onSort('qualificationDate')" class="sortable">
+              Fecha <i [class]="getSortIcon('qualificationDate')"></i>
+            </th>
+            <th class="actions-column">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let qualification of filteredQualifications" class="qualification-row">
+            <td>
+              <div class="student-info">
+                <strong>{{ getStudentName(qualification) }}</strong>
+                <small>{{ qualification.student?.studentCode }}</small>
+              </div>
+            </td>
+            <td>
+              <div class="course-info">
+                <strong>{{ getCourseName(qualification) }}</strong>
+                <small>{{ qualification.course?.courseCode }}</small>
+              </div>
+            </td>
+            <td>
+              <span class="grade-badge" [class]="'bg-' + getGradeColor(qualification.grade)">
+                {{ qualification.grade | number:'1.1-1' }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge" [class]="'status-' + getGradeColor(qualification.grade)">
+                {{ getGradeText(qualification.grade) }}
+              </span>
+            </td>
+            <td>
+              <div class="comments">{{ qualification.comments || 'Sin comentarios' }}</div>
+            </td>
+            <td>
+              <div class="qualification-date">{{ formatDate(qualification.qualificationDate) }}</div>
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button *ngIf="canManage()"
+                        class="btn btn-sm btn-outline-warning"
+                        (click)="onEditQualification(qualification)"
+                        title="Editar">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button *ngIf="canDelete()"
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="onDeleteQualification(qualification)"
+                        title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,173 @@
+<div class="student-form-container">
+
+  <div class="form-header">
+    <div class="header-content">
+      <h1>
+        <i class="bi bi-person-plus-fill" *ngIf="!isEditMode"></i>
+        <i class="bi bi-person-gear" *ngIf="isEditMode"></i>
+        {{ isEditMode ? 'Editar Estudiante' : 'Nuevo Estudiante' }}
+      </h1>
+      <button class="btn btn-outline-secondary"
+              (click)="onCancel()"
+              type="button">
+        <i class="bi bi-arrow-left"></i>
+        Volver
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading-spinner message="Cargando datos del estudiante..."
+                         color="primary">
+    </app-loading-spinner>
+  </div>
+
+  <div *ngIf="!loading" class="form-container">
+
+    <div *ngIf="error" class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle"></i>
+      {{ error }}
+    </div>
+
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="student-form">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="studentCode" class="form-label required">
+            <i class="bi bi-person-badge"></i>
+            Código de Estudiante
+          </label>
+          <div class="input-group">
+            <input type="text"
+                   id="studentCode"
+                   class="form-control"
+                   [class.is-invalid]="getFieldError('studentCode')"
+                   formControlName="studentCode"
+                   placeholder="EST001"
+                   autocomplete="off">
+            <button type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="generateStudentCode()"
+                    [disabled]="!f['firstName'].value || !f['lastName'].value"
+                    title="Generar código automáticamente">
+              <i class="bi bi-magic"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback" *ngIf="getFieldError('studentCode')">
+            {{ getFieldError('studentCode') }}
+          </div>
+          <small class="form-text">
+            Formato: 3-10 caracteres alfanuméricos en mayúsculas
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="firstName" class="form-label required">
+            <i class="bi bi-person"></i>
+            Nombre
+          </label>
+          <input type="text"
+                 id="firstName"
+                 class="form-control"
+                 [class.is-invalid]="getFieldError('firstName')"
+                 formControlName="firstName"
+                 placeholder="Juan"
+                 autocomplete="given-name">
+          <div class="invalid-feedback" *ngIf="getFieldError('firstName')">
+            {{ getFieldError('firstName') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName" class="form-label required">
+            <i class="bi bi-person"></i>
+            Apellido
+          </label>
+          <input type="text"
+                 id="lastName"
+                 class="form-control"
+                 [class.is-invalid]="getFieldError('lastName')"
+                 formControlName="lastName"
+                 placeholder="Pérez"
+                 autocomplete="family-name">
+          <div class="invalid-feedback" *ngIf="getFieldError('lastName')">
+            {{ getFieldError('lastName') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label required">
+            <i class="bi bi-envelope"></i>
+            Correo Electrónico
+          </label>
+          <input type="email"
+                 id="email"
+                 class="form-control"
+                 [class.is-invalid]="getFieldError('email')"
+                 formControlName="email"
+                 placeholder="juan.perez@educational.com"
+                 autocomplete="email">
+          <div class="invalid-feedback" *ngIf="getFieldError('email')">
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label required">
+            <i class="bi bi-telephone"></i>
+            Teléfono
+          </label>
+          <input type="tel"
+                 id="phone"
+                 class="form-control"
+                 [class.is-invalid]="getFieldError('phone')"
+                 formControlName="phone"
+                 placeholder="+57 300 123 4567"
+                 autocomplete="tel">
+          <div class="invalid-feedback" *ngIf="getFieldError('phone')">
+            {{ getFieldError('phone') }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="enrollmentDate" class="form-label required">
+            <i class="bi bi-calendar-event"></i>
+            Fecha de Inscripción
+          </label>
+          <input type="date"
+                 id="enrollmentDate"
+                 class="form-control"
+                 [class.is-invalid]="getFieldError('enrollmentDate')"
+                 formControlName="enrollmentDate"
+                 [max]="getTodayDate()">
+          <div class="invalid-feedback" *ngIf="getFieldError('enrollmentDate')">
+            {{ getFieldError('enrollmentDate') }}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button"
+                class="btn btn-secondary"
+                (click)="onCancel()"
+                [disabled]="saving">
+          <i class="bi bi-x-lg"></i>
+          Cancelar
+        </button>
+
+        <button type="submit"
+                class="btn btn-primary"
+                [disabled]="studentForm.invalid || saving">
+          <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!saving && !isEditMode" class="bi bi-plus-lg"></i>
+          <i *ngIf="!saving && isEditMode" class="bi bi-check-lg"></i>
+          {{ saving ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }} Estudiante
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

@@ -1,0 +1,2 @@
+C:\CARTEK\EducationalInstitutionFrontend\EducationalInstitution.Frontend\obj\Debug\EducationalInstitution.Frontend.esproj.CoreCompileInputs.cache
+C:\DevelopSoftwareCode\PruebasTecnicas\EducationalInstitutionFrontend\EducationalInstitution.Frontend\obj\Debug\EducationalInstitution.Frontend.esproj.CoreCompileInputs.cache

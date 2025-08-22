@@ -1,0 +1,119 @@
+<div class="professor-list-container">
+
+  <div class="page-header">
+    <div class="header-content">
+      <h1><i class="bi bi-person-badge-fill"></i> Gestión de Profesores</h1>
+      <button *ngIf="canManage()"
+              class="btn btn-primary"
+              (click)="onAddProfessor()">
+        <i class="bi bi-plus-lg"></i>
+        Nuevo Profesor
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-section">
+    <div class="search-container">
+      <div class="search-input-group">
+        <i class="bi bi-search"></i>
+        <input type="text"
+               class="form-control"
+               placeholder="Buscar por nombre, código, email o departamento..."
+               [(ngModel)]="searchTerm"
+               (input)="onSearch()">
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading-spinner message="Cargando profesores..."></app-loading-spinner>
+  </div>
+
+  <div *ngIf="error && !loading" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle"></i>
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && filteredProfessors.length === 0 && professors.length === 0" class="empty-state">
+    <i class="bi bi-person-badge"></i>
+    <h3>No hay profesores registrados</h3>
+    <p>Comienza agregando el primer profesor al sistema</p>
+    <button *ngIf="canManage()"
+            class="btn btn-primary"
+            (click)="onAddProfessor()">
+      <i class="bi bi-plus-lg"></i>
+      Agregar Primer Profesor
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredProfessors.length === 0 && professors.length > 0" class="no-results-state">
+    <i class="bi bi-search"></i>
+    <h3>No se encontraron resultados</h3>
+    <p>Intenta con diferentes términos de búsqueda</p>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredProfessors.length > 0" class="table-container">
+
+    <div class="results-info">
+      <span>Mostrando {{ filteredProfessors.length }} profesores</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th (click)="onSort('employeeCode')" class="sortable">
+              Código <i [class]="getSortIcon('employeeCode')"></i>
+            </th>
+            <th (click)="onSort('firstName')" class="sortable">
+              Nombre <i [class]="getSortIcon('firstName')"></i>
+            </th>
+            <th (click)="onSort('lastName')" class="sortable">
+              Apellido <i [class]="getSortIcon('lastName')"></i>
+            </th>
+            <th (click)="onSort('email')" class="sortable">
+              Email <i [class]="getSortIcon('email')"></i>
+            </th>
+            <th (click)="onSort('department')" class="sortable">
+              Departamento <i [class]="getSortIcon('department')"></i>
+            </th>
+            <th>Especialización</th>
+            <th (click)="onSort('hireDate')" class="sortable">
+              Fecha Contratación <i [class]="getSortIcon('hireDate')"></i>
+            </th>
+            <th class="actions-column">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let professor of filteredProfessors" class="professor-row">
+            <td><span class="professor-code">{{ professor.employeeCode }}</span></td>
+            <td><div class="professor-name">{{ professor.firstName }}</div></td>
+            <td><div class="professor-name">{{ professor.lastName }}</div></td>
+            <td><div class="professor-email">{{ professor.email }}</div></td>
+            <td><div class="department">{{ professor.department }}</div></td>
+            <td><div class="specialization">{{ professor.specialization }}</div></td>
+            <td><div class="hire-date">{{ formatDate(professor.hireDate) }}</div></td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button *ngIf="canManage()"
+                        class="btn btn-sm btn-outline-warning"
+                        (click)="onEditProfessor(professor)"
+                        title="Editar">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button *ngIf="canDelete()"
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="onDeleteProfessor(professor)"
+                        title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

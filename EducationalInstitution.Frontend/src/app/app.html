@@ -1,0 +1,27 @@
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.0/dist/tailwind.min.css" rel="stylesheet">
+
+<div class="app-container">
+
+  <div *ngIf="isAuthenticated && showLayout" class="app-layout">
+
+    <app-sidebar [isOpen]="sidebarOpen"
+                 (closeSidebar)="onSidebarClose()">
+    </app-sidebar>
+
+    <div class="main-content" [class.sidebar-open]="sidebarOpen">
+
+      <app-navbar (sidebarToggle)="onSidebarToggle()"></app-navbar>
+
+      <main class="page-content">
+        <router-outlet></router-outlet>
+      </main>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="!isAuthenticated || !showLayout" class="auth-layout">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

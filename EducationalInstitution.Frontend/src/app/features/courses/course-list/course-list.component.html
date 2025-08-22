@@ -1,0 +1,109 @@
+<div class="course-list-container">
+
+  <div class="page-header">
+    <div class="header-content">
+      <h1><i class="bi bi-book-fill"></i> Gestión de Cursos</h1>
+      <button *ngIf="canManage()"
+              class="btn btn-primary"
+              (click)="onAddCourse()">
+        <i class="bi bi-plus-lg"></i>
+        Nuevo Curso
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-section">
+    <div class="search-container">
+      <div class="search-input-group">
+        <i class="bi bi-search"></i>
+        <input type="text"
+               class="form-control"
+               placeholder="Buscar por nombre, código, descripción o profesor..."
+               [(ngModel)]="searchTerm"
+               (input)="onSearch()">
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <app-loading-spinner message="Cargando cursos..."></app-loading-spinner>
+  </div>
+
+  <div *ngIf="error && !loading" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle"></i>
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && filteredCourses.length === 0 && courses.length === 0" class="empty-state">
+    <i class="bi bi-book"></i>
+    <h3>No hay cursos registrados</h3>
+    <p>Comienza agregando el primer curso al sistema</p>
+    <button *ngIf="canManage()"
+            class="btn btn-primary"
+            (click)="onAddCourse()">
+      <i class="bi bi-plus-lg"></i>
+      Agregar Primer Curso
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredCourses.length === 0 && courses.length > 0" class="no-results-state">
+    <i class="bi bi-search"></i>
+    <h3>No se encontraron resultados</h3>
+    <p>Intenta con diferentes términos de búsqueda</p>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredCourses.length > 0" class="table-container">
+
+    <div class="results-info">
+      <span>Mostrando {{ filteredCourses.length }} cursos</span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th (click)="onSort('courseCode')" class="sortable">
+              Código <i [class]="getSortIcon('courseCode')"></i>
+            </th>
+            <th (click)="onSort('name')" class="sortable">
+              Nombre <i [class]="getSortIcon('name')"></i>
+            </th>
+            <th>Descripción</th>
+            <th (click)="onSort('credits')" class="sortable">
+              Créditos <i [class]="getSortIcon('credits')"></i>
+            </th>
+            <th>Profesor</th>
+            <th class="actions-column">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let course of filteredCourses" class="course-row">
+            <td><span class="course-code">{{ course.courseCode }}</span></td>
+            <td><div class="course-name">{{ course.name }}</div></td>
+            <td><div class="course-description">{{ course.description }}</div></td>
+            <td><span class="credits-badge">{{ course.credits }}</span></td>
+            <td><div class="professor-name">{{ getProfessorName(course) }}</div></td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button *ngIf="canManage()"
+                        class="btn btn-sm btn-outline-warning"
+                        (click)="onEditCourse(course)"
+                        title="Editar">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button *ngIf="canDelete()"
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="onDeleteCourse(course)"
+                        title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

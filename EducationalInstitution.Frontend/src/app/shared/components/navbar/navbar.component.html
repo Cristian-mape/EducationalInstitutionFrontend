@@ -1,0 +1,68 @@
+<nav class="navbar">
+  <div class="navbar-content">
+
+    <div class="navbar-left">
+      <button class="sidebar-toggle"
+              (click)="toggleSidebar()"
+              type="button">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div class="navbar-brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>Sistema Educativo</span>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+
+      <div class="user-dropdown"
+           [class.open]="dropdownOpen"
+           (click)="toggleDropdown()">
+
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="bi bi-person-circle"></i>
+          </div>
+          <div class="user-details">
+            <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+            <small class="user-role">{{ getRoleDisplayName() }}</small>
+          </div>
+          <i class="bi bi-chevron-down dropdown-arrow"
+             [class.rotated]="dropdownOpen"></i>
+        </div>
+
+        <div class="dropdown-menu"
+             [class.show]="dropdownOpen"
+             (click)="$event.stopPropagation()">
+
+          <div class="dropdown-header">
+            <div class="user-avatar-large">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div>
+              <div class="dropdown-user-name">
+                {{ currentUser?.firstName }} {{ currentUser?.lastName }}
+              </div>
+              <div class="dropdown-user-email">{{ currentUser?.email }}</div>
+              <div class="dropdown-user-role">{{ getRoleDisplayName() }}</div>
+            </div>
+          </div>
+
+          <hr class="dropdown-divider">
+
+          <button class="dropdown-item logout-item" (click)="onLogout()">
+            <i class="bi bi-box-arrow-right"></i>
+            Cerrar Sesión
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dropdown-overlay"
+       [class.show]="dropdownOpen"
+       (click)="closeDropdown()"></div>
+</nav>

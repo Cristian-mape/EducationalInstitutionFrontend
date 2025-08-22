@@ -1,0 +1,77 @@
+<div class="pagination-container" *ngIf="totalPages > 1">
+
+  <div class="page-size-selector">
+    <label>Mostrar:</label>
+    <select class="form-select"
+            [value]="pageSize"
+            (change)="onPageSizeChange($any($event.target).value)">
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="25">25</option>
+      <option value="50">50</option>
+    </select>
+    <span>registros</span>
+  </div>
+
+  <nav aria-label="Paginación">
+    <ul class="pagination">
+
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link"
+                (click)="onPageClick(1)"
+                [disabled]="currentPage === 1"
+                title="Primera página">
+          <i class="bi bi-chevron-double-left"></i>
+        </button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link"
+                (click)="onPrevious()"
+                [disabled]="currentPage === 1"
+                title="Página anterior">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+      </li>
+
+      <li *ngFor="let page of pageNumbers"
+          class="page-item"
+          [class.active]="page === currentPage">
+        <button class="page-link"
+                (click)="onPageClick(page)">
+          {{ page }}
+        </button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link"
+                (click)="onNext()"
+                [disabled]="currentPage === totalPages"
+                title="Página siguiente">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link"
+                (click)="onPageClick(totalPages)"
+                [disabled]="currentPage === totalPages"
+                title="Última página">
+          <i class="bi bi-chevron-double-right"></i>
+        </button>
+      </li>
+
+    </ul>
+  </nav>
+
+  <div class="pagination-info">
+    <span>
+      Mostrando {{ startItem }} - {{ endItem }} de {{ totalItems }} registros
+    </span>
+    <br>
+    <small class="text-muted">
+      Página {{ currentPage }} de {{ totalPages }}
+    </small>
+  </div>
+
+</div>
